@@ -1,0 +1,4 @@
+runtime/
+output/*.pdf
+fonts/*.ttf
+__pycache__/

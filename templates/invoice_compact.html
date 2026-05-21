@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Чек {{ invoice_id }}</title>
+  <style>
+    @page { size: A4; margin: 1.5cm; }
+    body { font-family: "DejaVu Sans", "Roboto", sans-serif; font-size: 10pt; }
+    .header { text-align: center; margin-bottom: 1em; }
+    .header h1 { font-size: 16pt; margin: 0; }
+    .info { margin-bottom: 1em; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ccc; padding: 6px; }
+    .total { font-size: 12pt; font-weight: bold; text-align: right; margin-top: 1em; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Чек № {{ invoice_id }}</h1>
+    <p>{{ date }} · {{ customer }}</p>
+  </div>
+  <div class="info">
+    {% if address %}<p>{{ address }}</p>{% endif %}
+  </div>
+  <table>
+    <tr><th>Товар / услуга</th><th>Кол.</th><th>Сумма</th></tr>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ "%.2f"|format(item.amount) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="total">Итого: {{ "%.2f"|format(total) }} ₽</p>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Счёт {{ invoice_id }}</title>
+  <style>
+    @page { size: A4; margin: 2cm; }
+    body {
+      font-family: "DejaVu Sans", "Roboto", sans-serif;
+      font-size: 11pt;
+      color: #222;
+      line-height: 1.4;
+    }
+    h1 {
+      font-size: 20pt;
+      color: #1a5276;
+      margin-bottom: 0.3em;
+      border-bottom: 2px solid #1a5276;
+      padding-bottom: 0.2em;
+    }
+    .meta { margin: 1em 0; }
+    .meta dt { font-weight: bold; float: left; width: 140px; }
+    .meta dd { margin-left: 150px; margin-bottom: 0.4em; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5em;
+    }
+    th, td {
+      border: 1px solid #bbb;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #eaf2f8; }
+    td.num, th.num { text-align: right; }
+    .total-row td { font-weight: bold; background: #f4f6f7; }
+    .notes {
+      margin-top: 1.5em;
+      padding: 10px;
+      background: #fef9e7;
+      border-left: 4px solid #f39c12;
+    }
+    .footer {
+      margin-top: 2em;
+      font-size: 9pt;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Счёт на оплату № {{ invoice_id }}</h1>
+
+  <dl class="meta">
+    <dt>Дата:</dt><dd>{{ date }}</dd>
+    <dt>Заказчик:</dt><dd>{{ customer }}</dd>
+    {% if address %}<dt>Адрес:</dt><dd>{{ address }}</dd>{% endif %}
+  </dl>
+
+  <table>
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Наименование</th>
+        <th class="num">Кол-во</th>
+        <th class="num">Цена</th>
+        <th class="num">Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.name }}</td>
+        <td class="num">{{ item.quantity }}</td>
+        <td class="num">{{ "%.2f"|format(item.unit_price) }}</td>
+        <td class="num">{{ "%.2f"|format(item.amount) }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="total-row">
+        <td colspan="4" style="text-align: right;">Итого:</td>
+        <td class="num">{{ "%.2f"|format(total) }} ₽</td>
+      </tr>
+    </tbody>
+  </table>
+
+  {% if notes %}
+  <div class="notes"><strong>Примечание:</strong> {{ notes }}</div>
+  {% endif %}
+
+  <p class="footer">Документ сформирован автоматически.</p>
+</body>
+</html>
